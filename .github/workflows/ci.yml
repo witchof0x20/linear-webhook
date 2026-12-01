@@ -17,7 +17,7 @@ jobs:
     name: nix flake check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Enable KVM for the NixOS VM test
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
@@ -34,7 +34,7 @@ jobs:
     name: cargo deny check advisories
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v31
       # cargo-deny needs cargo on PATH, which the dev shell provides.
       - run: nix develop --command nix run --inputs-from . nixpkgs#cargo-deny -- check advisories
